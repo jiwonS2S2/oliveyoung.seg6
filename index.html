@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K-Beauty">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#c7edff">
+<link rel="manifest" href="./manifest.json">
+<title>Get the K-Beauty Look</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%}
+body{background:#c7edff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#app{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;height:100svh;background:#c7edff;overflow:hidden}
+.screen{display:none;position:absolute;inset:0;width:100%;height:100%;background:#c7edff}
+.screen.active{display:block}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+button.hotspot{position:absolute;border:0;padding:0;margin:0;background:rgba(255,255,255,0);cursor:pointer;border-radius:18px}
+button.hotspot:active{background:rgba(255,255,255,.24)}
+</style>
+</head>
+<body>
+<main id="app">
+<section class="screen" id="en-home"><img src="./pages/page_01.jpg" alt="English home"><button class="hotspot" style="left:10%;top:78%;width:80%;height:10%;" onclick="showScreen('en-detail')" aria-label="Click"></button><button class="hotspot" style="left:3%;top:94%;width:30%;height:5.5%;" onclick="showScreen('zh-home')" aria-label="zh"></button><button class="hotspot" style="left:35%;top:94%;width:30%;height:5.5%;" onclick="showScreen('en-home')" aria-label="en"></button><button class="hotspot" style="left:68%;top:94%;width:29%;height:5.5%;" onclick="showScreen('ja-home')" aria-label="ja"></button></section><section class="screen" id="en-detail"><img src="./pages/page_04.jpg" alt="English detail"><button class="hotspot" style="left:2%;top:95%;width:25%;height:4.5%;" onclick="showScreen('en-home')" aria-label="Back"></button></section><section class="screen" id="ja-home"><img src="./pages/page_02.jpg" alt="日本語 home"><button class="hotspot" style="left:10%;top:78%;width:80%;height:10%;" onclick="showScreen('ja-detail')" aria-label="Click"></button><button class="hotspot" style="left:3%;top:94%;width:30%;height:5.5%;" onclick="showScreen('zh-home')" aria-label="zh"></button><button class="hotspot" style="left:35%;top:94%;width:30%;height:5.5%;" onclick="showScreen('en-home')" aria-label="en"></button><button class="hotspot" style="left:68%;top:94%;width:29%;height:5.5%;" onclick="showScreen('ja-home')" aria-label="ja"></button></section><section class="screen" id="ja-detail"><img src="./pages/page_06.jpg" alt="日本語 detail"><button class="hotspot" style="left:2%;top:95%;width:25%;height:4.5%;" onclick="showScreen('ja-home')" aria-label="Back"></button></section><section class="screen" id="zh-home"><img src="./pages/page_03.jpg" alt="中文 home"><button class="hotspot" style="left:10%;top:78%;width:80%;height:10%;" onclick="showScreen('zh-detail')" aria-label="Click"></button><button class="hotspot" style="left:3%;top:94%;width:30%;height:5.5%;" onclick="showScreen('zh-home')" aria-label="zh"></button><button class="hotspot" style="left:35%;top:94%;width:30%;height:5.5%;" onclick="showScreen('en-home')" aria-label="en"></button><button class="hotspot" style="left:68%;top:94%;width:29%;height:5.5%;" onclick="showScreen('ja-home')" aria-label="ja"></button></section><section class="screen" id="zh-detail"><img src="./pages/page_05.jpg" alt="中文 detail"><button class="hotspot" style="left:2%;top:95%;width:25%;height:4.5%;" onclick="showScreen('zh-home')" aria-label="Back"></button></section></main>
+<script>
+const screens=Array.from(document.querySelectorAll(".screen"));
+function showScreen(id){
+  screens.forEach(s=>s.classList.remove("active"));
+  const next=document.getElementById(id)||document.getElementById("en-home");
+  next.classList.add("active");
+  localStorage.setItem("seg_last_screen",next.id);
+}
+showScreen(localStorage.getItem("seg_last_screen")||"en-home");
+let lastTouchEnd=0;
+document.addEventListener("touchend",function(event){
+  const now=Date.now();
+  if(now-lastTouchEnd<=300)event.preventDefault();
+  lastTouchEnd=now;
+},{passive:false});
+</script>
+</body>
+</html>
